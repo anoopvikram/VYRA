@@ -44,10 +44,9 @@ export const Footer = () => {
 
         <div id="contact" className="flex min-w-0 flex-col gap-3 break-words">
           <p className="text-white font-semibold">Contact</p>
-          <p>VYRA Street, MG Road</p>
-          <p>Bangalore, India</p>
-          <p>support@VYRAwear.com</p>
-          <p>+91 98765 43210</p>
+          <p>Anoop Vikram</p>
+          <a href="mailto:anoopvikram619@gmail.com" className="break-all transition hover:text-white">anoopvikram619@gmail.com</a>
+          <a href="tel:+919497656794" className="transition hover:text-white">+91 9497656794</a>
         </div>
 
       </div>
