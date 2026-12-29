@@ -1,18 +1,18 @@
 import React from "react";
-import { API_URL } from "../config/api";
+import { useCatalog } from "../context/catalogContext";
 import Carousel from "../components/Carousel";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const Home = () => {
   const navigate = useNavigate();
-  const [newArrival, setNewArrival] = useState(null);
-  const [bestSeller, setBestSeller] = useState(null);
+  const { products } = useCatalog();
+  const newArrival = products.find((product) => product.new_arrival);
+  const bestSeller = products.find((product) => product.bestseller);
 
   useGSAP(() => {
   gsap.from(".title", {
@@ -29,26 +29,6 @@ export const Home = () => {
 
 });
 
-useEffect(() => {
-  const fetchProducts = async () => {
-    try {
-      const [newArrivalRes, bestSellerRes] = await Promise.all([
-        fetch(`${API_URL}/api/products/new-arrivals`),
-        fetch(`${API_URL}/api/products/best-sellers`),
-      ]);
-
-      const newArrivalData = await newArrivalRes.json();
-      const bestSellerData = await bestSellerRes.json();
-
-      setNewArrival(newArrivalData[0]);
-      setBestSeller(bestSellerData[0]);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  fetchProducts();
-}, []);
   return (
     <div
       className="relative h-screen w-full pt-20 overflow-hidden bg-cover bg-center"

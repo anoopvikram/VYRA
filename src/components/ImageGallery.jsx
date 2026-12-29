@@ -1,13 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 export default function ImageGallery({ images = [], productName }) {
-  const [selectedImage, setSelectedImage] = useState("");
-
-  useEffect(() => {
-    if (images.length > 0) {
-      setSelectedImage(images[0]);
-    }   
-  }, [images]);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const displayedImage = images.includes(selectedImage) ? selectedImage : images[0];
 
   return (
     <div className="flex flex-col md:flex-row gap-4">
@@ -19,7 +14,7 @@ export default function ImageGallery({ images = [], productName }) {
             onClick={() => setSelectedImage(img)}
             className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition
               ${
-                selectedImage === img
+                displayedImage === img
                   ? "border-white"
                   : "border-white/10 hover:border-white/40"
               }`}
@@ -36,7 +31,7 @@ export default function ImageGallery({ images = [], productName }) {
       {/* Main Image */}
       <div className="flex-1 rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
         <img
-          src={selectedImage}
+          src={displayedImage}
           alt={productName}
           className="w-full h-[500px] object-cover"
         />

@@ -1,7 +1,7 @@
-import { API_URL } from "../config/api";
-import React, { useMemo, useState, useEffect } from "react";
+import { useCatalog } from "../context/catalogContext";
+import CatalogStatus from "../components/CatalogStatus";
+import React, { useMemo, useState } from "react";
 import ProductCard from "../components/ProductCard";
-import CollectionsLoading from "../components/CollectionsLoading";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 export default function Collections() {
@@ -10,9 +10,7 @@ export default function Collections() {
   const [sortOrder, setSortOrder] = useState("default");
   const [sortOpen, setSortOpen] = useState(false);
 
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const { products, status } = useCatalog();
 
   const toggleLike = (id) => {
     setLikedIds((prev) => {
@@ -21,35 +19,6 @@ export default function Collections() {
       return next;
     });
   };
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const response = await fetch(`${API_URL}/api/products`);;
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch products");
-        }
-
-        const data = await response.json();
-
-        const formattedProducts = data.map((product) => ({
-          ...product,
-          image: product.image_url,
-          price: Number(product.price),
-        }));
-
-        setProducts(formattedProducts);
-      } catch (error) {
-        console.error(error);
-        setError("Failed to load products");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProducts();
-  }, []);
 
   const filteredProducts = useMemo(() => {
     let list = [...products];
@@ -69,16 +38,6 @@ export default function Collections() {
     return list;
   }, [products, activeCategory, sortOrder]);
 
-  if (loading) {
-    return <CollectionsLoading />;
-  }
-
-  if (error) {
-    return (
-      <CollectionsLoading />
-    );
-  }
-
   return (
     <main className="min-h-screen w-full bg-gradient-to-b pt-25 xl:pt-10 from-gray-900 to-gray-800 p-8 text-white">
       <header className="mx-auto max-w-6xl">
@@ -96,6 +55,8 @@ export default function Collections() {
             </span>
           </div>
         </div>
+
+        <CatalogStatus />
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <div className="flex gap-2">
@@ -162,8 +123,10 @@ export default function Collections() {
             product={product}
             liked={likedIds.has(product.id)}
             onToggleLike={toggleLike}
+            catalogPending={status !== "ready"}
           />
         ))}
+        {filteredProducts.length === 0 && <p className="col-span-full text-white/60">No products in this collection.</p>}
       </section>
     </main>
   );

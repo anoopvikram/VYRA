@@ -1,39 +1,66 @@
+// Public catalog snapshot from GET /api/products on 2026-12-29.
+// Used on the first visit, before the live database responds.
 const products = [
   {
-    id: 1,
-    name: "Classic Tee",
-    price: 499,
-    category: "men",
-    image: "./tshirt-1.png",
+    "id": 2,
+    "name": "Oversized Tee",
+    "description": null,
+    "price": "799.00",
+    "image_url": "/tshirt-2.png",
+    "category": "women",
+    "featured": true,
+    "bestseller": true,
+    "new_arrival": false,
+    "stock": 40
   },
   {
-    id: 2,
-    name: "Oversized Tee",
-    price: 799,
-    category: "women",
-    image: "./tshirt-2.png",
+    "id": 3,
+    "name": "Pocket Tee",
+    "description": null,
+    "price": "649.00",
+    "image_url": "/tshirt-3.png",
+    "category": "men",
+    "featured": false,
+    "bestseller": true,
+    "new_arrival": true,
+    "stock": 30
   },
   {
-    id: 3,
-    name: "Pocket Tee",
-    price: 649,
-    category: "men",
-    image: "./tshirt-3.png",
+    "id": 4,
+    "name": "V-Neck Tee",
+    "description": null,
+    "price": "559.00",
+    "image_url": "/tshirt-4.png",
+    "category": "kids",
+    "featured": false,
+    "bestseller": false,
+    "new_arrival": true,
+    "stock": 20
   },
   {
-    id: 4,
-    name: "V-Neck Tee",
-    price: 559,
-    category: "kids",
-    image: "./tshirt-4.png",
+    "id": 5,
+    "name": "Long Sleeve Tee",
+    "description": null,
+    "price": "899.00",
+    "image_url": "/tshirt-5.png",
+    "category": "women",
+    "featured": true,
+    "bestseller": true,
+    "new_arrival": true,
+    "stock": 15
   },
   {
-    id: 5,
-    name: "Long Sleeve Tee",
-    price: 899,
-    category: "women",
-    image: "./tshirt-5.png",
-  },
+    "id": 1,
+    "name": "Classic Tee",
+    "description": null,
+    "price": "999.00",
+    "image_url": "/tshirt-1.png",
+    "category": "men",
+    "featured": true,
+    "bestseller": false,
+    "new_arrival": true,
+    "stock": 50
+  }
 ];
 
 export default products;

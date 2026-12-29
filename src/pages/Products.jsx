@@ -1,17 +1,16 @@
-import React, { useState, useEffect } from "react";
-import { API_URL } from "../config/api";
+import React, { useState } from "react";
+import { useCatalog } from "../context/catalogContext";
+import CatalogStatus from "../components/CatalogStatus";
 import ProductCard from "../components/ProductCard";
 import { useNavigate } from "react-router-dom";
-import ProductsLoading from "../components/ProductsLoading";
 
 
 export default function Products() {
   const navigate = useNavigate();
 
   const [likedIds, setLikedIds] = useState(() => new Set());
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const { products: catalog, status } = useCatalog();
+  const products = catalog.filter((product) => product.featured);
 
   function toggleLike(id) {
     setLikedIds((prev) => {
@@ -20,39 +19,6 @@ export default function Products() {
       return next;
     });
   }
-
-  useEffect(() => {
-  const fetchFeaturedProducts = async () => {
-    try {
-      const response = await fetch(`${API_URL}/api/products/featured`);
-
-      const data = await response.json();
-
-      const formattedProducts = data.map(product => ({
-        ...product,
-        image: product.image_url,
-        price: Number(product.price),
-      }));
-
-      setProducts(formattedProducts);
-    } catch (error) {
-      console.error(error);
-      setError(true);
-    } finally{
-      setLoading(false);
-    }
-  };
-
-  fetchFeaturedProducts();
-}, []);
-
-if (loading) {
-  return <ProductsLoading />;
-}
-
-if (error) {
-  return <ProductsLoading />;
-}
 
   return (
     <main className="h-fit w-full bg-gradient-to-b from-gray-900 to-gray-800 p-8 text-white">
@@ -65,6 +31,7 @@ if (error) {
         </div>
 
         <p className="mt-2 text-sm text-white/80">Choose your style.</p>
+        <CatalogStatus />
       </header>
 
       <section className="mx-auto mt-8 mb-16 grid max-w-6xl grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
@@ -75,8 +42,10 @@ if (error) {
             product={p}
             liked={likedIds.has(p.id)}
             onToggleLike={toggleLike}
+            catalogPending={status !== "ready"}
           />
         ))}
+        {products.length === 0 && <p className="col-span-full text-white/60">No featured products.</p>}
       </section>
       <div className="mx-auto max-w-6xl mt-8 flex justify-center">
   <button

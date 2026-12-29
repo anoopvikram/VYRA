@@ -14,3 +14,19 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Catalog loading
+
+The storefront renders the last successful public catalog from browser storage,
+or the bundled database snapshot in `src/data/Products.js` on a first visit.
+The snapshot was captured from the live `GET /api/products` endpoint on
+2026-12-29. The complete catalog is then fetched once in the background per
+app load; featured products, new arrivals, best sellers, and product details
+are derived from its database fields. Successful responses replace the
+snapshot for the current visit and are cached for the next one.
+
+If the API is unavailable, the saved catalog remains visible and a Retry
+button appears. Cart additions are disabled until the current catalog has
+been verified. The backend and database are unchanged.
+
+Catalog tests: `node --test tests/catalog.test.mjs`.

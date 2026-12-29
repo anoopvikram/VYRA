@@ -3,7 +3,7 @@ import { IoMdHeartEmpty, IoMdHeart } from "react-icons/io";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 
-export default function ProductCard({ product, liked, onToggleLike }) {
+export default function ProductCard({ product, liked, onToggleLike, catalogPending = false }) {
   const { isInCart, toggleCartItem } = useCart();
   const navigate = useNavigate();
 
@@ -51,11 +51,13 @@ export default function ProductCard({ product, liked, onToggleLike }) {
           </span>
 
           <button
+            disabled={catalogPending}
+            title={catalogPending ? "Waiting for current price and stock" : undefined}
             onClick={(e) => {
               e.stopPropagation();
-              toggleCartItem(product);
+              if (!catalogPending) toggleCartItem(product);
             }}
-            className={`rounded-full px-3 cursor-pointer py-1 text-sm font-medium transition ${
+            className={`rounded-full px-3 cursor-pointer py-1 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed ${
               added
                 ? "bg-white text-black"
                 : "border border-white/10 text-white/90 hover:bg-white/5"

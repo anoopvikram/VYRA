@@ -1,5 +1,6 @@
-import { API_URL } from "../config/api";
-import { useState, useEffect } from "react";
+import { useCatalog } from "../context/catalogContext";
+import CatalogStatus from "../components/CatalogStatus";
+import { useState, useMemo } from "react";
 import { FiArrowLeft, FiMinus, FiPlus } from "react-icons/fi";
 import { useNavigate, useParams } from "react-router-dom";
 import ImageGallery from "../components/ImageGallery";
@@ -7,58 +8,27 @@ import ImageGallery from "../components/ImageGallery";
 const sizes = ["S", "M", "L", "XL", "XXL"];
 
 const ProductDetails = () => {
-  const navigate = useNavigate();
   const { id } = useParams();
+  const { products, status } = useCatalog();
+  const product = products.find((item) => String(item.id) === id);
 
+  if (!product) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+        {status === "ready" ? "Product not found." : status === "loading" ? "Loading product…" : "Unable to load this product."}
+        <CatalogStatus />
+      </div>
+    );
+  }
+
+  return <ProductDetailContent key={id} product={product} status={status} />;
+};
+
+function ProductDetailContent({ product, status }) {
+  const navigate = useNavigate();
   const [selectedSize, setSelectedSize] = useState("M");
   const [quantity, setQuantity] = useState(1);
-  const [product, setProduct] = useState(null);
-
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const fetchProduct = async () => {
-        try {
-        const response = await fetch(`${API_URL}/api/products/${id}`);
-
-        if (!response.ok) {
-            throw new Error("Failed to fetch product");
-        }
-
-        const data = await response.json();
-
-        setProduct({
-            ...data,
-            image: data.image_url,
-            price: Number(data.price),
-        });
-        } catch (err) {
-        console.error(err);
-        setError("Failed to load product.");
-        } finally {
-        setLoading(false);
-        }
-    };
-
-    fetchProduct(); 
-    }, [id]);
-
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-gray-800 text-white">
-            Loading product...
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-gray-800 text-red-400">
-            {error}
-            </div>
-        );
-    }
+  const images = useMemo(() => Array(4).fill(product.image), [product.image]);
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 py-10 px-5">
@@ -75,12 +45,7 @@ const ProductDetails = () => {
           {/* LEFT */}
           <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
             <ImageGallery
-                images={[
-                    product.image,
-                    product.image,
-                    product.image,
-                    product.image,
-                ]}
+                images={images}
                 productName={product.name}
             />
           </div>
@@ -95,6 +60,8 @@ const ProductDetails = () => {
             <h1 className="text-4xl font-bold text-white mt-3">
               {product.name}
             </h1>
+
+            <CatalogStatus />
 
             <h2 className="text-3xl font-bold text-white mt-6">
               ₹{product.price}
@@ -113,7 +80,9 @@ const ProductDetails = () => {
                     : "bg-red-500/10 border-red-500/20 text-red-400"
                 }`}
                 >
-                {product.stock > 0
+                {status !== "ready"
+                    ? `Last known stock: ${product.stock ?? "Unknown"}`
+                    : product.stock > 0
                     ? `In Stock (${product.stock})`
                     : "Out of Stock"}
                 </span>
@@ -179,7 +148,10 @@ const ProductDetails = () => {
 
             {/* BUTTON */}
 
-            <button className="w-full mt-10 py-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition">
+            <button
+              disabled={status !== "ready"}
+              className="w-full mt-10 py-4 rounded-2xl bg-white text-black font-semibold hover:bg-gray-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
               Add to Cart
             </button>
 
@@ -188,6 +160,6 @@ const ProductDetails = () => {
       </div>
     </section>
   );
-};
+}
 
 export default ProductDetails;
