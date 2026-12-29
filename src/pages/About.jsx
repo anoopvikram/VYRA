@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -45,17 +46,17 @@ useGSAP(() => {
     <section 
       id="about"
       ref={container}
-      className="relative h-screen w-full flex items-center justify-center bg-cover bg-center"
+      className="relative flex min-h-[75svh] w-full items-center justify-center overflow-hidden bg-cover bg-center px-4 py-14 sm:min-h-[calc(100svh-72px)] sm:px-8 sm:py-20"
       style={{ backgroundImage: "url('/home_mask_2.jpeg')" }}
     >
       <div className="absolute inset-0 bg-gray-900/70 backdrop-blur-md"></div>
 
-      <div className="relative z-10 flex flex-col md:flex-row items-center w-full max-w-7xl px-8 gap-10">
+      <div className="relative z-10 grid w-full max-w-6xl min-w-0 grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-10">
 
         {/* VYRA masked text */}
-        <div className="md:w-[1000px] md:h-[1000px] w-[500px] h-[200px] flex items-center justify-center">
+        <div className="flex w-full min-w-0 items-center justify-center py-3">
           <h1
-            className="vyra-mask text-[8rem] md:text-[12rem] leading-none select-none text-transparent bg-clip-text"
+            className="vyra-mask select-none bg-clip-text text-[clamp(5.25rem,24vw,10rem)] leading-none text-transparent md:text-[clamp(6rem,13vw,12rem)]"
             style={{
               fontFamily: "Abril Fatface",
               backgroundImage: "url('/skin.jpeg')",
@@ -68,27 +69,22 @@ useGSAP(() => {
         </div>
 
         {/* Right content */}
-        <div className="vyra-content flex flex-col gap-6 max-w-xl text-gray-300">
-          <h1 className="hidden sm:flex text-5xl font-black text-gray-200">VYRA</h1>
+        <div className="vyra-content flex min-w-0 flex-col gap-5 text-gray-300 md:max-w-xl">
+          <h1 className="hidden text-4xl font-black text-gray-200 md:block">VYRA</h1>
 
-          <p className="text-xl text-center sm:text-left text-gray-400 leading-relaxed">
+          <p className="text-center text-lg leading-relaxed text-gray-300 sm:text-xl md:text-left">
             VYRA is a modern streetwear brand built for people who don’t fit into boxes.
             We design clothes that feel effortless but speak loud.
           </p>
 
-          <p className="text-gray-400 text-center sm:text-left leading-relaxed">
+          <p className="text-center leading-relaxed text-gray-300 md:text-left">
             Every piece is crafted to move with you — from late night drives to early
             morning coffee runs. No trends. No noise. Just clean design, premium fabric,
             and real attitude.
           </p>
 
-          <div className="flex gap-4 mt-4 justify-center sm:justify-normal">
-            <button className="px-6 py-2 rounded-full border-2 border-gray-500 text-gray-300 hover:bg-gray-700 transition">
-              Our Story
-            </button>
-            <button className="px-6 py-2 rounded-full bg-gray-700 border-2 border-gray-600 hover:bg-gray-600 transition">
-              Shop VYRA
-            </button>
+          <div className="mt-2 flex flex-wrap justify-center gap-3 md:justify-start">
+            <Link to="/collections" className="inline-flex min-h-12 items-center rounded-full border-2 border-gray-600 bg-gray-700 px-6 text-gray-100 transition hover:bg-gray-600">Shop VYRA</Link>
           </div>
         </div>
 

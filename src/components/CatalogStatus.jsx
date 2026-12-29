@@ -18,7 +18,7 @@ export default function CatalogStatus() {
           <button
             type="button"
             onClick={refresh}
-            className="rounded-full border border-white/20 px-3 py-1 text-white hover:bg-white/10"
+            className="min-h-11 rounded-full border border-white/20 px-3 text-white hover:bg-white/10"
           >
             Retry
           </button>

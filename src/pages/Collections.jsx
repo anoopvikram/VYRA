@@ -1,133 +1,68 @@
 import { useCatalog } from "../context/catalogContext";
 import CatalogStatus from "../components/CatalogStatus";
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useWishlist } from "../context/wishlistContext";
 import ProductCard from "../components/ProductCard";
 import { MdKeyboardArrowDown } from "react-icons/md";
 
 export default function Collections() {
-  const [likedIds, setLikedIds] = useState(new Set());
+  const { isLiked, toggleLike } = useWishlist();
   const [activeCategory, setActiveCategory] = useState("all");
   const [sortOrder, setSortOrder] = useState("default");
-  const [sortOpen, setSortOpen] = useState(false);
-
   const { products, status } = useCatalog();
 
-  const toggleLike = (id) => {
-    setLikedIds((prev) => {
-      const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
-      return next;
-    });
-  };
-
+  const categories = ["all", ...new Set([...["men", "women", "kids"], ...products.map((product) => product.category)])];
   const filteredProducts = useMemo(() => {
-    let list = [...products];
-
-    if (activeCategory !== "all") {
-      list = list.filter((p) => p.category === activeCategory);
-    }
-
-    if (sortOrder === "low-high") {
-      list.sort((a, b) => a.price - b.price);
-    }
-
-    if (sortOrder === "high-low") {
-      list.sort((a, b) => b.price - a.price);
-    }
-
+    const list = activeCategory === "all" ? [...products] : products.filter((p) => p.category === activeCategory);
+    if (sortOrder === "low-high") list.sort((a, b) => a.price - b.price);
+    if (sortOrder === "high-low") list.sort((a, b) => b.price - a.price);
     return list;
   }, [products, activeCategory, sortOrder]);
 
   return (
-    <main className="min-h-screen w-full bg-gradient-to-b pt-25 xl:pt-10 from-gray-900 to-gray-800 p-8 text-white">
-      <header className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-extrabold">All Collections</h1>
-            <p className="mt-1 text-sm text-white/70">
-              Explore styles for everyone.
-            </p>
+    <main className="page-shell">
+      <div className="mx-auto max-w-6xl">
+        <header>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+            <h1 className="text-2xl font-extrabold sm:text-3xl">All Collections</h1>
+            <span aria-live="polite" className="shrink-0 rounded-full bg-black/30 px-3 py-1 text-sm">{filteredProducts.length} items</span>
           </div>
+          <p className="mt-1 text-sm text-white/70">Explore styles for everyone.</p>
+          <CatalogStatus />
 
-          <div className="flex items-center gap-3 text-sm">
-            <span className="rounded-full bg-black/30 px-3 py-1">
-              {filteredProducts.length} items
-            </span>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div role="group" aria-label="Filter by category" className="flex min-w-0 flex-wrap gap-2">
+              {categories.map((cat) => (
+                <button type="button" key={cat} aria-pressed={activeCategory === cat} onClick={() => setActiveCategory(cat)}
+                  className={`min-h-11 rounded-full border px-3.5 text-sm capitalize transition sm:px-4 ${activeCategory === cat ? "border-white bg-white text-black" : "border-white/20 bg-white/10 hover:bg-white/20"}`}
+                >{cat}</button>
+              ))}
+            </div>
+
+            <div className="relative shrink-0 self-start sm:self-auto">
+              <select aria-label="Sort products by price" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}
+                className="min-h-11 appearance-none rounded-full border border-white/20 bg-gray-900 py-2 pl-4 pr-10 text-sm text-white">
+                <option value="default">Sort by price</option>
+                <option value="low-high">Price: Low to high</option>
+                <option value="high-low">Price: High to low</option>
+              </select>
+              <MdKeyboardArrowDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2" />
+            </div>
           </div>
-        </div>
+        </header>
 
-        <CatalogStatus />
-
-        <div className="mt-6 flex flex-wrap items-center gap-4">
-          <div className="flex gap-2">
-            {["all", "men", "women", "kids"].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`rounded-full px-4 py-1 text-sm capitalize border transition
-                  ${
-                    activeCategory === cat
-                      ? "bg-white text-black border-white"
-                      : "bg-white/10 border-white/20 hover:bg-white/20"
-                  }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative">
-            <button
-              onClick={() => setSortOpen((v) => !v)}
-              className="flex items-center gap-2 rounded-full bg-black/30 px-4 py-2 text-sm border border-white/20"
-            >
-              Sort by price
-              <MdKeyboardArrowDown
-                className={`text-lg transition-transform duration-200 ${
-                  sortOpen ? "rotate-180" : "rotate-0"
-                }`}
-              />
-            </button>
-
-            {sortOpen && (
-              <div className="absolute right-0 mt-2 w-44 rounded-xl bg-gray-900 border border-white/10 overflow-hidden z-20">
-                <button
-                  onClick={() => {
-                    setSortOrder("low-high");
-                    setSortOpen(false);
-                  }}
-                  className="w-full px-4 py-2 text-left text-sm hover:bg-white/10"
-                >
-                  Price: Low → High
-                </button>
-
-                <button
-                  onClick={() => {
-                    setSortOrder("high-low");
-                    setSortOpen(false);
-                  }}
-                  className="w-full px-4 py-2 text-left text-sm hover:bg-white/10"
-                >
-                  Price: High → Low
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <section className="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-        {filteredProducts.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            liked={likedIds.has(product.id)}
-            onToggleLike={toggleLike}
-            catalogPending={status !== "ready"}
-          />
-        ))}
-        {filteredProducts.length === 0 && <p className="col-span-full text-white/60">No products in this collection.</p>}
-      </section>
+        <section className="catalog-grid mt-6 sm:mt-8" aria-label="Products">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} liked={isLiked(product.id)} onToggleLike={toggleLike} catalogPending={status !== "ready"} />
+          ))}
+          {filteredProducts.length === 0 && (
+            <div className="col-span-full rounded-2xl border border-white/10 bg-white/5 px-6 py-12 text-center">
+              <p className="text-white/70">No products in this collection.</p>
+              {activeCategory !== "all" && <button type="button" onClick={() => setActiveCategory("all")} className="mt-4 min-h-11 rounded-full border border-white/20 px-5">View all products</button>}
+            </div>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

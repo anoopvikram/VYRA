@@ -30,106 +30,56 @@ export const Home = () => {
 });
 
   return (
-    <div
-      className="relative h-screen w-full pt-20 overflow-hidden bg-cover bg-center"
-      style={{ backgroundImage: "url('/home_bg.png')" }}
-    >
-      {/* Background overlay */}
-      <div className="absolute inset-0 bg-gray-900/65 backdrop-blur-xs z-0"></div>
+    <div className="relative min-h-svh w-full overflow-hidden bg-cover bg-center pt-[84px] pb-6 sm:pb-10" style={{ backgroundImage: "url('/home_bg.png')" }}>
+      <div className="absolute inset-0 bg-gray-900/65 backdrop-blur-xs z-0" />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col lg:flex-row w-full h-full overflow-hidden">
-
-
-        {/* Left text */}
-        <div className="lg:flex hidden flex-col gap-4">
-          <p className="relative text-6xl font-black text-gray-400 left-5 top-10 capitalize">
+      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-120px)] max-w-[1600px] grid-cols-1 items-center gap-3 px-3 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)_minmax(0,0.82fr)] lg:gap-4 lg:px-8">
+        {/* Desktop message */}
+        <div className="z-20 hidden min-w-0 flex-col items-start gap-4 lg:flex">
+          <p className="text-[clamp(2rem,3.6vw,3.75rem)] font-black leading-[1.08] text-gray-300 capitalize">
             Style that feels like you. Elevated. effortless.
           </p>
-          <button className="relative z-50 p-3 top-10 rounded-full m-2 text-gray-300 text-xl bg-gray-700 border-2 border-gray-600 hover:bg-gray-600 transition">
+          <button type="button" onClick={() => navigate("/collections")} className="min-h-12 w-full rounded-full border-2 border-gray-600 bg-gray-700 px-5 py-2.5 text-xl text-gray-200 transition hover:bg-gray-600">
             Shop Now
           </button>
         </div>
 
-        {/* Center */}
-        <div className="md:w-full md:h-full w-auto h-3/4 flex flex-col items-center justify-center">
-
-          {/* VYRA masked text */}
-          <div className="title md:w-[1000px] md:h-[1000px] w-[500px] h-[500px] flex items-center justify-center">
-            <h1
-              className="text-[7rem] md:text-[15rem] leading-none drop-shadow-2xl select-none text-transparent bg-clip-text"
+        {/* Keep the original GSAP title and rotating carousel. Only the surrounding layout adapts. */}
+        <div className="relative flex min-w-0 flex-col items-center justify-center text-center">
+          <div className="title flex w-full min-w-0 items-center justify-center">
+            <h1 className="select-none bg-clip-text text-[clamp(5.25rem,24vw,12rem)] leading-none text-transparent drop-shadow-2xl lg:text-[clamp(7rem,14vw,15rem)]"
               style={{
                 fontFamily: "Abril Fatface",
                 backgroundImage: "url('/skin.jpeg')",
                 backgroundSize: "cover",
                 backgroundPosition: "left",
-              }}
-            >
-              VYRA
-            </h1>
+              }}>VYRA</h1>
           </div>
 
-          {/* Tagline + Carousel */}
-          <div className="flex flex-col relative items-center justify-center">
-            <div className="relative flex justify-between rounded-t-lg w-[460px] h-[200px] text-gray-300">
-              <p className="relative text-gray-400  text-center md:ml-14 w-full md:text-3xl text-md -top-35 md:-top-25">
-                Wear what speaks louder than words.
-              </p>
-            </div>
-
-            <div className="absolute -top-44">
+          <div className="relative -mt-6 h-[210px] w-full sm:-mt-8 sm:h-[270px] md:h-[290px] lg:-mt-10 lg:h-[350px] xl:-mt-14 xl:h-[390px]">
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.70] min-[400px]:scale-[0.78] sm:scale-[0.9] lg:scale-[0.65] xl:scale-[0.85] 2xl:scale-95">
               <Carousel />
             </div>
+          </div>
 
-            {/* Mobile CTA */}
-            <div className="md:hidden absolute w-4/5 flex flex-col">
-              <p className="text-sm text-center font-normal text-gray-400">
-                VYRA is not just a name stitched onto fabric, it is an attitude shaped by movement, ambition, and quiet confidence. Every piece is designed for people who live between moments, who understand that style is not about being loud but about being unmistakable.
-              </p>
-              <button
-                onClick={() => navigate("/collections")}
-                className="py-1 px-2 w-fit mx-auto top-5 mt-10 rounded-full m-2 text-gray-300 text-xl bg-gray-700 border-2 border-gray-600 hover:bg-gray-600 transition"
-              >
-                Shop Now
-              </button>
+          <p className="relative z-20 max-w-lg text-center text-base text-gray-300 sm:text-xl lg:text-2xl">Wear what speaks louder than words.</p>
 
-            </div>
+          <div className="relative z-20 mt-4 flex w-full max-w-sm flex-col items-center gap-5 lg:hidden">
+            <p className="text-center text-sm leading-relaxed text-gray-300 sm:text-base">
+              VYRA is not just a name stitched onto fabric, it is an attitude shaped by movement, ambition, and quiet confidence. Every piece is designed for people who live between moments, who understand that style is not about being loud but about being unmistakable.
+            </p>
+            <button type="button" onClick={() => navigate("/collections")} className="min-h-12 rounded-full border-2 border-gray-600 bg-gray-700 px-7 py-2.5 text-lg text-gray-200 transition hover:bg-gray-600">Shop Now</button>
           </div>
         </div>
 
-        {/* Right cards */}
-        <div className="lg:flex hidden relative right-15 top-10">
-          <div className="flex flex-col gap-5 mt-4 w-full px-6">
-
-            <div className="relative w-[200px] h-[200px] bg-gray-800 border-gray-300 border-2 rounded-xl">
-              <p className="absolute rounded-full -top-3 left-1/2 -translate-x-1/2 bg-gray-900 px-2 text-white text-sm">
-                New Arrivals
-              </p>
-              {newArrival && (
-                <img
-                  src={newArrival.image_url}
-                  className="w-full h-full object-cover rounded-xl"
-                  alt={newArrival.name}
-                />
-              )}
-            </div>
-
-            <div className="relative w-[200px] h-[200px] bg-gray-800 border-gray-300 border-2 rounded-xl">
-              <p className="absolute rounded-full -top-3 left-1/2 -translate-x-1/2 bg-gray-900 px-2 text-white text-sm">
-                Best Sellers
-              </p>
-              {bestSeller && (
-                <img
-                  src={bestSeller.image_url}
-                  className="w-full h-full object-cover rounded-xl"
-                  alt={bestSeller.name}
-                />
-              )}
-            </div>
-
-          </div>
+        <div className="relative z-20 hidden min-w-0 flex-col items-center gap-5 lg:flex">
+          {[["New Arrivals", newArrival], ["Best Sellers", bestSeller]].map(([label, product]) => (
+            <button type="button" key={label} onClick={() => navigate(product ? `/product/${product.id}` : "/collections")} className="relative aspect-square w-full max-w-[200px] rounded-xl border-2 border-gray-300/80 bg-gray-800 p-2 pt-5 transition hover:border-white">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gray-900 px-2 text-xs text-white sm:text-sm">{label}</span>
+              {product && <img src={product.image_url} className="h-full w-full rounded-lg object-contain" alt={product.name} />}
+            </button>
+          ))}
         </div>
-
       </div>
     </div>
   );
