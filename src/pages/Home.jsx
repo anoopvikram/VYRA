@@ -46,18 +46,19 @@ export const Home = () => {
 
         {/* Keep the original GSAP title and rotating carousel. Only the surrounding layout adapts. */}
         <div className="relative flex min-w-0 flex-col items-center justify-center text-center">
-          <div className="title flex w-full min-w-0 items-center justify-center">
-            <h1 className="select-none bg-clip-text text-[clamp(5.25rem,24vw,12rem)] leading-none text-transparent drop-shadow-2xl lg:text-[clamp(7rem,14vw,15rem)]"
-              style={{
-                fontFamily: "Abril Fatface",
-                backgroundImage: "url('/skin.jpeg')",
-                backgroundSize: "cover",
-                backgroundPosition: "left",
-              }}>VYRA</h1>
-          </div>
+          {/* One shared stage: the rotating shirts sit in front of the wordmark. */}
+          <div className="relative isolate flex h-[220px] w-full min-w-0 items-center justify-center sm:h-[270px] md:h-[320px] lg:h-[390px] xl:h-[460px]">
+            <div className="title relative z-0 flex w-full min-w-0 items-center justify-center">
+              <h1 className="select-none bg-clip-text text-[clamp(5.25rem,24vw,12rem)] leading-none text-transparent drop-shadow-2xl lg:text-[clamp(7rem,14vw,15rem)]"
+                style={{
+                  fontFamily: "Abril Fatface",
+                  backgroundImage: "url('/skin.jpeg')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "left",
+                }}>VYRA</h1>
+            </div>
 
-          <div className="relative -mt-6 h-[210px] w-full sm:-mt-8 sm:h-[270px] md:h-[290px] lg:-mt-10 lg:h-[350px] xl:-mt-14 xl:h-[390px]">
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.70] min-[400px]:scale-[0.78] sm:scale-[0.9] lg:scale-[0.65] xl:scale-[0.85] 2xl:scale-95">
+            <div className="pointer-events-none absolute z-10 left-1/2 top-1/2 mt-5 -translate-x-1/2 -translate-y-1/2 scale-[0.70] min-[400px]:scale-[0.78] sm:mt-7 sm:scale-[0.9] md:mt-20 lg:mt-[115px] lg:scale-[0.65] xl:mt-[175px] xl:scale-[0.85] 2xl:mt-[210px] 2xl:scale-95">
               <Carousel />
             </div>
           </div>
